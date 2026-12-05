@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Global India Care — Admin</title>
+<style>
+:root{--bg:#060b1a;--card:#0f1830;--b:#223056;--t:#eaf0ff;--m:#9aa7c7;--teal:#2dd4bf}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,sans-serif;background:var(--bg);color:var(--t);padding:24px}
+h1{margin:0 0 4px;font-size:1.4rem}.sub{color:var(--m);margin-bottom:18px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+input,select,button{font:inherit;padding:9px 14px;border-radius:10px;border:1px solid var(--b);background:var(--card);color:var(--t)}
+button{cursor:pointer;background:var(--teal);color:#032;font-weight:700;border:0}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px}.stat{background:var(--card);border:1px solid var(--b);border-radius:14px;padding:12px 18px}.stat b{display:block;font-size:1.5rem}
+.wrap{overflow:auto;border:1px solid var(--b);border-radius:14px}table{border-collapse:collapse;width:100%;min-width:820px}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--b);white-space:nowrap}th{background:var(--card);color:var(--m);font-size:.8rem;text-transform:uppercase}
+.pill{padding:3px 10px;border-radius:99px;font-size:.78rem;font-weight:700;background:#1e2a4d}
+.pending{color:#fbbf24}.confirmed{color:#22c55e}.completed{color:#60a5fa}.cancelled{color:#f87171}
+#msg{color:#f87171;margin:10px 0}
+</style></head><body>
+<h1>Global India Care · Admin</h1><div class="sub">Appointments dashboard</div>
+<div class="bar"><input id="key" type="password" placeholder="Admin key" autocomplete="off"><button id="go">Load</button>
+<select id="f"><option value="">All statuses</option><option>pending</option><option>confirmed</option><option>completed</option><option>cancelled</option></select>
+<input id="q" placeholder="Search name / phone / code"></div>
+<div id="msg"></div><div class="stats" id="stats"></div>
+<div class="wrap"><table><thead><tr><th>Code</th><th>Date</th><th>Time</th><th>Doctor</th><th>Mode</th><th>Patient</th><th>Phone</th><th>Reason</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table></div>
+<script>
+const $=s=>document.querySelector(s);let DATA=[];
+$('#key').value=sessionStorage.getItem('gic_admin')||'';
+async function api(method,body){
+  const r=await fetch('/api/admin',{method,headers:{'x-admin-key':$('#key').value,'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});
+  const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'Request failed');return j;
+}
+async function load(){
+  $('#msg').textContent='';
+  try{DATA=await api('GET');sessionStorage.setItem('gic_admin',$('#key').value);render();}
+  catch(e){$('#msg').textContent=e.message;}
+}
+function render(){
+  const f=$('#f').value,q=$('#q').value.toLowerCase();
+  const list=DATA.filter(a=>(!f||a.status===f)&&(!q||(a.patient_name+a.patient_phone+a.code).toLowerCase().includes(q)));
+  const c=s=>DATA.filter(a=>a.status===s).length;
+  $('#stats').innerHTML='';
+  [['Total',DATA.length],['Pending',c('pending')],['Confirmed',c('confirmed')],['Completed',c('completed')],['Cancelled',c('cancelled')]].forEach(([k,v])=>{
+    const d=document.createElement('div');d.className='stat';const b=document.createElement('b');b.textContent=v;d.append(b,k);$('#stats').append(d);});
+  const tb=$('#rows');tb.innerHTML='';
+  list.forEach(a=>{
+    const tr=document.createElement('tr');
+    [a.code,a.appt_date,a.slot,(a.doctors&&a.doctors.name)||'',a.mode,a.patient_name,a.patient_phone,a.note||'—'].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.append(td);});
+    const td=document.createElement('td'),s=document.createElement('select');
+    ['pending','confirmed','completed','cancelled'].forEach(x=>{const o=document.createElement('option');o.textContent=x;o.selected=x===a.status;s.append(o);});
+    s.className=a.status;s.onchange=async()=>{try{await api('PATCH',{id:a.id,status:s.value});a.status=s.value;render();}catch(e){$('#msg').textContent=e.message;}};
+    td.append(s);tr.append(td);tb.append(tr);
+  });
+  if(!list.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=9;td.textContent='No appointments.';tr.append(td);tb.append(tr);}
+}
+$('#go').onclick=load;$('#f').onchange=render;$('#q').oninput=render;if($('#key').value)load();
+</script></body></html>

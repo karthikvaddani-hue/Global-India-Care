@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Global India Care — Healthcare Made Accessible</title>
+<meta name="description" content="Global India Care: Online OPD, Medical Education and Dental Education. Healthcare made accessible.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#060b1a;--bg2:#0b1226;--card:rgba(255,255,255,.05);--card-b:rgba(255,255,255,.1);
+  --text:#eaf0ff;--muted:#9aa7c7;--teal:#2dd4bf;--blue:#3b82f6;--violet:#8b5cf6;--rose:#fb7185;
+  --grad:linear-gradient(120deg,#2dd4bf,#3b82f6 55%,#8b5cf6);
+  --shadow:0 20px 60px -20px rgba(0,0,0,.6);--r:22px;
+  --serif:'Fraunces',serif;--sans:'Plus Jakarta Sans',system-ui,sans-serif;
+}
+[data-theme=light]{
+  --bg:#f4f8ff;--bg2:#e9f1ff;--card:rgba(255,255,255,.75);--card-b:rgba(15,40,90,.1);
+  --text:#0c1a3a;--muted:#546384;--shadow:0 20px 50px -25px rgba(20,50,120,.35);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:var(--sans);background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden;transition:background .4s,color .4s}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+svg{display:block}
+::selection{background:var(--teal);color:#032}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none}
+.aurora{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.aurora i{position:absolute;border-radius:50%;filter:blur(110px);opacity:.35;animation:float 18s ease-in-out infinite}
+.aurora i:nth-child(1){width:520px;height:520px;background:#2dd4bf;top:-120px;left:-120px}
+.aurora i:nth-child(2){width:600px;height:600px;background:#3b82f6;top:30%;right:-200px;animation-delay:-6s}
+.aurora i:nth-child(3){width:460px;height:460px;background:#8b5cf6;bottom:-160px;left:25%;animation-delay:-12s}
+[data-theme=light] .aurora i{opacity:.22}
+@keyframes float{50%{transform:translate(60px,-50px) scale(1.15)}}
+
+/* Preloader */
+#preloader{position:fixed;inset:0;background:var(--bg);z-index:999;display:grid;place-content:center;justify-items:center;gap:18px;transition:opacity .6s,visibility .6s}
+#preloader.done{opacity:0;visibility:hidden}
+.pre-ecg{width:200px;fill:none;stroke:var(--teal);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 8px var(--teal))}
+.pre-ecg path{stroke-dasharray:300;stroke-dashoffset:300;animation:draw 1.4s ease-in-out infinite}
+@keyframes draw{to{stroke-dashoffset:0}}
+.pre-logo{font-family:var(--serif);font-size:1.6rem}.pre-logo b{background:var(--grad);-webkit-background-clip:text;color:transparent}
+.pre-bar{width:180px;height:4px;border-radius:9px;background:var(--card-b);overflow:hidden}
+.pre-bar span{display:block;height:100%;width:0;background:var(--grad);animation:load 1.5s forwards}
+@keyframes load{to{width:100%}}
+
+.scroll-progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--grad);z-index:950}
+
+/* Nav */
+.nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);width:min(1200px,calc(100% - 28px));display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 14px 10px 18px;border-radius:999px;background:var(--card);border:1px solid var(--card-b);backdrop-filter:blur(18px);z-index:100;transition:.3s}
+.nav.scrolled{box-shadow:var(--shadow);background:color-mix(in srgb,var(--bg) 70%,transparent)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700}
+.brand-mark svg{width:36px;height:36px;filter:drop-shadow(0 6px 14px rgba(45,212,191,.5))}
+.brand-text{font-family:var(--serif);font-size:1.15rem;white-space:nowrap}
+.brand-text b{background:var(--grad);-webkit-background-clip:text;color:transparent}
+.links{display:flex;gap:4px}
+.links a{padding:8px 14px;border-radius:999px;font-size:.92rem;font-weight:600;color:var(--muted);transition:.25s}
+.links a:hover,.links a.active{color:var(--text);background:var(--card-b)}
+.nav-actions{display:flex;align-items:center;gap:8px}
+.icon-btn{width:38px;height:38px;border-radius:50%;border:1px solid var(--card-b);display:grid;place-items:center;font-weight:700;font-size:.85rem;transition:.25s;background:var(--card)}
+.icon-btn:hover{border-color:var(--teal);transform:rotate(12deg)}
+.icon-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+[data-theme=dark] .i-sun{display:block}[data-theme=dark] .i-moon{display:none}
+[data-theme=light] .i-sun{display:none}[data-theme=light] .i-moon{display:block}
+.burger{display:none;width:38px;height:38px;flex-direction:column;gap:6px;align-items:center;justify-content:center}
+.burger span{width:20px;height:2px;background:var(--text);transition:.3s}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:12px 22px;border-radius:999px;font-weight:700;transition:transform .25s,box-shadow .25s,background .25s;position:relative;overflow:hidden}
+.btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
+.btn:hover svg{transform:translateX(4px)}
+.btn-sm{padding:9px 18px;font-size:.88rem}.btn-lg{padding:16px 30px;font-size:1rem}
+.btn-primary{background:var(--grad);color:#fff;box-shadow:0 10px 30px -8px rgba(59,130,246,.7);background-size:200% 100%}
+.btn-primary:hover{background-position:100% 0;transform:translateY(-2px);box-shadow:0 16px 36px -8px rgba(45,212,191,.7)}
+.btn-ghost{border:1.5px solid var(--card-b);background:var(--card)}
+.btn-ghost:hover{border-color:var(--teal);transform:translateY(-2px)}
+.btn-light{background:#fff;color:#0c1a3a}
+.btn-light:hover{transform:translateY(-3px) scale(1.03)}
+.w100{width:100%}
+.btn .ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.5);transform:scale(0);animation:rip .6s linear;pointer-events:none}
+@keyframes rip{to{transform:scale(4);opacity:0}}
+
+/* Layout */
+.section{padding:110px 6vw;max-width:1360px;margin:auto;position:relative}
+.section.narrow{max-width:900px}
+.head{text-align:center;max-width:760px;margin:0 auto 54px}
+.head.left{text-align:left;margin:0 0 30px}
+.eyebrow{display:inline-block;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:var(--teal);padding:6px 14px;border-radius:99px;border:1px solid color-mix(in srgb,var(--teal) 40%,transparent);background:color-mix(in srgb,var(--teal) 10%,transparent);margin-bottom:16px}
+h1,h2,h3{font-family:var(--serif);line-height:1.1;font-weight:700}
+h2{font-size:clamp(2rem,4.2vw,3.3rem)}
+.head p{color:var(--muted);margin-top:14px;font-size:1.05rem}
+.grad{background:var(--grad);-webkit-background-clip:text;color:transparent;font-style:normal;background-size:200%;animation:gshift 6s linear infinite}
+@keyframes gshift{50%{background-position:100% 0}}
+.note{color:var(--muted);font-size:.82rem;margin-top:24px;text-align:center}
+.center{text-align:center;margin-top:36px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+
+/* Reveal */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .9s cubic-bezier(.2,.7,.2,1) var(--d,0s),transform .9s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
+.reveal.in{opacity:1;transform:none}
+
+/* Hero */
+.hero{min-height:100vh;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding:140px 6vw 80px;max-width:1360px;margin:auto;position:relative}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border-radius:99px;background:var(--card);border:1px solid var(--card-b);font-size:.85rem;font-weight:600;margin-bottom:24px}
+.dot{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 0 #22c55e;animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px transparent}}
+h1{font-size:clamp(2.8rem,6.6vw,5.6rem);letter-spacing:-.02em}
+.lead{color:var(--muted);font-size:1.12rem;max-width:560px;margin:24px 0}
+.typed{font-size:1.15rem;margin-bottom:30px;font-weight:600}
+.typed-label{color:var(--muted)}#typed{color:var(--teal)}
+.caret{display:inline-block;width:2px;height:1.1em;background:var(--teal);vertical-align:-3px;margin-left:3px;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.trust{display:flex;gap:40px;margin-top:46px}
+.trust b{font-family:var(--serif);font-size:2.2rem;display:block;line-height:1}
+.trust span{font-size:.82rem;color:var(--muted)}
+.hero-visual{position:relative;display:grid;place-items:center;min-height:620px}
+.orbit{position:absolute;border:1px dashed color-mix(in srgb,var(--teal) 40%,transparent);border-radius:50%;animation:spin 40s linear infinite}
+.o1{width:520px;height:520px}.o2{width:660px;height:660px;animation-direction:reverse;animation-duration:60s;border-color:color-mix(in srgb,var(--blue) 35%,transparent)}
+.o1::after,.o2::after{content:"";position:absolute;top:-6px;left:50%;width:12px;height:12px;border-radius:50%;background:var(--teal);box-shadow:0 0 18px var(--teal)}
+.o2::after{background:var(--violet);box-shadow:0 0 18px var(--violet)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.phone{width:290px;height:560px;border-radius:44px;padding:10px;background:linear-gradient(160deg,#27304d,#0b1226);border:1px solid rgba(255,255,255,.18);box-shadow:0 50px 100px -30px rgba(59,130,246,.55),inset 0 0 0 2px rgba(255,255,255,.05);position:relative;animation:bob 6s ease-in-out infinite;transform-style:preserve-3d}
+@keyframes bob{50%{translate:0 -14px}}
+.phone-notch{position:absolute;top:18px;left:50%;transform:translateX(-50%);width:90px;height:24px;border-radius:20px;background:#000;z-index:3}
+.call{width:100%;height:100%;border-radius:36px;overflow:hidden;position:relative;background:linear-gradient(180deg,#14305a,#0a1a38)}
+.call-doc{position:absolute;inset:0;display:grid;align-items:end;background:radial-gradient(circle at 50% 30%,#2b6cb0 0,transparent 65%)}
+.doc-svg{width:100%;margin-bottom:-4px}
+.call-badge{position:absolute;top:60px;left:50%;transform:translateX(-50%);white-space:nowrap;background:rgba(0,0,0,.45);backdrop-filter:blur(8px);color:#fff;font-size:.72rem;padding:6px 12px;border-radius:99px;display:flex;gap:8px;align-items:center}
+.call-badge i{width:7px;height:7px;border-radius:50%;background:#22c55e;animation:pulse 2s infinite}
+.call-time{position:absolute;top:96px;left:50%;transform:translateX(-50%);color:#fff;font-size:.8rem;opacity:.85;font-variant-numeric:tabular-nums}
+.call-self{position:absolute;right:14px;top:130px;width:64px;height:86px;border-radius:14px;background:#1e3a8a;border:2px solid rgba(255,255,255,.4);overflow:hidden;display:grid;align-items:end}
+.call-ctrl{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);display:flex;gap:12px;padding:10px 14px;border-radius:99px;background:rgba(255,255,255,.18);backdrop-filter:blur(10px)}
+.call-ctrl span{width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.call-ctrl span.end{background:#ef4444}
+.call-ctrl svg{width:20px;height:20px;fill:none;stroke:#0c1a3a;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.call-ctrl .end svg{stroke:#fff;fill:#fff}
+.float-card{position:absolute;display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:18px;background:var(--card);border:1px solid var(--card-b);backdrop-filter:blur(16px);box-shadow:var(--shadow);font-size:.85rem;animation:bob 5s ease-in-out infinite}
+.float-card b{display:block;font-size:.88rem}.float-card small{color:var(--muted);font-size:.72rem}
+.fc1{top:70px;left:-10px}.fc2{bottom:140px;right:-20px;animation-delay:-2s}.fc3{bottom:40px;left:10px;animation-delay:-3.5s}
+.fi{width:36px;height:36px;border-radius:12px;background:color-mix(in srgb,var(--blue) 20%,transparent);display:grid;place-items:center}
+.fi.ok{background:color-mix(in srgb,#22c55e 22%,transparent)}
+.fi svg{width:18px;height:18px;fill:none;stroke:var(--teal);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.mini-ecg{width:64px;fill:none;stroke:var(--rose);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:140;animation:ecg 2s linear infinite}
+@keyframes ecg{from{stroke-dashoffset:140}to{stroke-dashoffset:-140}}
+.scroll-hint{position:absolute;bottom:26px;left:50%;width:24px;height:40px;border:2px solid var(--muted);border-radius:14px;opacity:.6}
+.scroll-hint span{position:absolute;top:7px;left:50%;width:4px;height:8px;margin-left:-2px;border-radius:4px;background:var(--teal);animation:scrolld 1.6s infinite}
+@keyframes scrolld{to{transform:translateY(14px);opacity:0}}
+
+/* Marquee */
+.marquee{overflow:hidden;border-block:1px solid var(--card-b);background:var(--card);padding:18px 0;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.track{display:flex;gap:46px;width:max-content;animation:marq 38s linear infinite}
+.track span{font-family:var(--serif);font-size:1.4rem;color:var(--muted);display:flex;gap:46px;align-items:center;white-space:nowrap}
+.track span::after{content:"✚";color:var(--teal);font-size:.9rem}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* Cards */
+.card{background:var(--card);border:1px solid var(--card-b);border-radius:var(--r);backdrop-filter:blur(14px);padding:32px;position:relative;overflow:hidden;transition:border-color .3s,box-shadow .3s}
+.card:hover{border-color:color-mix(in srgb,var(--teal) 60%,transparent);box-shadow:var(--shadow)}
+.tilt{transform-style:preserve-3d;will-change:transform}
+.service .glow{position:absolute;width:260px;height:260px;border-radius:50%;background:radial-gradient(var(--teal),transparent 70%);opacity:0;transition:opacity .3s;pointer-events:none;transform:translate(-50%,-50%);left:var(--mx,50%);top:var(--my,50%)}
+.service:hover .glow{opacity:.22}
+.service>*{position:relative}
+.s-icon{width:70px;height:70px;border-radius:22px;background:linear-gradient(135deg,#2dd4bf,#3b82f6);display:grid;place-items:center;margin-bottom:22px;box-shadow:0 16px 30px -10px rgba(45,212,191,.6);transform:translateZ(40px)}
+.s-icon.g2{background:linear-gradient(135deg,#3b82f6,#8b5cf6);box-shadow:0 16px 30px -10px rgba(139,92,246,.6)}
+.s-icon.g3{background:linear-gradient(135deg,#fb7185,#f59e0b);box-shadow:0 16px 30px -10px rgba(251,113,133,.6)}
+.s-icon.sm{width:54px;height:54px;border-radius:16px}
+.s-icon svg{width:60%;height:60%;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.service h3{font-size:1.7rem;margin-bottom:10px}
+.service p,.mini p{color:var(--muted);font-size:.95rem}
+.service ul{list-style:none;margin:18px 0}
+.service li{padding:6px 0 6px 26px;position:relative;font-size:.92rem;font-weight:600}
+.service li::before{content:"✓";position:absolute;left:0;color:var(--teal);font-weight:800}
+.link-arrow{color:var(--teal);font-weight:700}
+.mini{padding:26px}.mini h4{font-size:1.05rem;margin-bottom:6px}
+
+/* OPD */
+.opd-visual{position:relative;display:grid;place-items:center}
+.glass-panel{width:min(400px,100%);padding:24px;border-radius:28px;background:var(--card);border:1px solid var(--card-b);backdrop-filter:blur(20px);box-shadow:var(--shadow);position:relative;z-index:2}
+.gp-head{display:flex;gap:12px;align-items:center;margin-bottom:18px}
+.gp-head small{display:block;color:var(--muted);font-size:.76rem}
+.avatar{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;background:linear-gradient(135deg,hsl(var(--h,180) 75% 50%),hsl(calc(var(--h,180) + 50) 75% 45%));flex:none}
+.verified{margin-left:auto;font-size:.7rem;font-weight:700;color:#22c55e;background:rgba(34,197,94,.14);padding:4px 9px;border-radius:99px;white-space:nowrap}
+.gp-label{font-size:.78rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.1em;margin-bottom:10px}
+.days{display:flex;gap:8px;margin-bottom:14px;overflow-x:auto;padding-bottom:4px}
+.day{flex:none;padding:8px 12px;border-radius:14px;border:1px solid var(--card-b);text-align:center;font-size:.75rem;transition:.2s;min-width:56px}
+.day b{display:block;font-size:1.05rem}
+.day.on,.day:hover{background:var(--grad);color:#fff;border-color:transparent}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:18px}
+.slot{padding:9px 0;border-radius:12px;border:1px solid var(--card-b);font-size:.82rem;font-weight:600;transition:.2s;background:var(--card)}
+.slot:hover{border-color:var(--teal)}.slot.on{background:var(--teal);color:#032;border-color:var(--teal);box-shadow:0 8px 20px -6px var(--teal)}
+.slot.off{opacity:.35;pointer-events:none;text-decoration:line-through}
+.gp-total{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;padding-top:14px;border-top:1px dashed var(--card-b)}
+.gp-total b{color:var(--blue);font-size:1.15rem}
+.deco-ring{position:absolute;width:480px;height:480px;border-radius:50%;border:2px solid transparent;background:conic-gradient(from 0deg,var(--teal),transparent 40%,var(--violet),transparent 80%) border-box;-webkit-mask:linear-gradient(#000 0 0) padding-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 14s linear infinite;opacity:.6}
+.steps{list-style:none;display:grid;gap:18px;position:relative}
+.steps::before{content:"";position:absolute;left:21px;top:20px;bottom:20px;width:2px;background:linear-gradient(var(--teal),var(--violet));opacity:.4}
+.steps li{display:flex;gap:18px;align-items:flex-start;position:relative}
+.steps li>span{flex:none;width:44px;height:44px;border-radius:50%;background:var(--bg2);border:2px solid var(--teal);display:grid;place-items:center;font-weight:800;color:var(--teal);z-index:1}
+.steps b{font-size:1.1rem}.steps p{color:var(--muted);font-size:.94rem}
+
+/* Doctors */
+.filters{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:30px;justify-content:center}
+.search{display:flex;align-items:center;gap:10px;padding:0 16px;border-radius:99px;border:1px solid var(--card-b);background:var(--card);min-width:260px;flex:1;max-width:360px}
+.search svg{width:18px;height:18px;fill:none;stroke:var(--muted);stroke-width:2.2;stroke-linecap:round}
+.search input,.filters select{background:transparent;border:0;outline:0;padding:13px 0;width:100%}
+.filters select{border:1px solid var(--card-b);background:var(--card);border-radius:99px;padding:13px 18px;width:auto;cursor:pointer}
+.filters select option{background:var(--bg2);color:var(--text)}
+.switch{display:flex;align-items:center;gap:10px;font-weight:600;font-size:.9rem;cursor:pointer;padding:0 8px}
+.switch input{display:none}
+.switch span{width:44px;height:24px;border-radius:99px;background:var(--card-b);position:relative;transition:.3s}
+.switch span::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.3s}
+.switch input:checked+span{background:var(--teal)}.switch input:checked+span::after{transform:translateX(20px)}
+.doc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:22px}
+.doc{padding:24px;display:flex;flex-direction:column;gap:14px;animation:pop .5s both}
+@keyframes pop{from{opacity:0;transform:scale(.94) translateY(16px)}}
+.doc-top{display:flex;gap:14px;align-items:center}
+.doc-top .avatar{width:58px;height:58px;font-size:1.1rem}
+.doc h4{font-size:1.05rem;line-height:1.25}
+.doc .spec{color:var(--teal);font-size:.85rem;font-weight:700}
+.doc .meta{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:.72rem;font-weight:700;padding:4px 10px;border-radius:99px;background:var(--card-b)}
+.doc .row{display:flex;justify-content:space-between;color:var(--muted);font-size:.82rem}
+.stars{color:#fbbf24;font-weight:700}
+.avail{display:flex;align-items:center;gap:8px;font-size:.82rem;font-weight:700;color:#22c55e}
+.avail.later{color:var(--muted)}
+.avail i{width:8px;height:8px;border-radius:50%;background:currentColor}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:40px}
+
+/* Pricing */
+.price-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.price{padding:28px 24px;text-align:center;position:relative}
+.price .p-ic{font-size:2rem;margin-bottom:8px}
+.price h4{font-size:1.05rem;margin-bottom:12px}
+.price .amt{font-family:var(--serif);font-size:1.7rem;font-weight:700;background:var(--grad);-webkit-background-clip:text;color:transparent}
+.price small{display:block;color:var(--muted);margin:4px 0 18px;font-size:.8rem}
+.price .btn{width:100%}
+.price.pop::before{content:"Most booked";position:absolute;top:14px;right:-34px;transform:rotate(40deg);background:var(--grad);color:#fff;font-size:.68rem;font-weight:800;padding:4px 40px}
+
+/* Education */
+.tabs{display:flex;gap:8px;justify-content:center;margin-bottom:18px;flex-wrap:wrap}
+.tabs button{padding:10px 22px;border-radius:99px;border:1px solid var(--card-b);font-weight:700;background:var(--card);transition:.25s}
+.tabs button.active{background:var(--grad);color:#fff;border-color:transparent}
+.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:34px}
+.chips button{padding:7px 16px;border-radius:99px;font-size:.84rem;font-weight:600;color:var(--muted);border:1px dashed var(--card-b);transition:.25s}
+.chips button.active,.chips button:hover{color:var(--teal);border-color:var(--teal);background:color-mix(in srgb,var(--teal) 10%,transparent)}
+.edu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px}
+.edu{padding:0;cursor:pointer;animation:pop .5s both}
+.edu-img{height:160px;position:relative;display:grid;place-items:center;overflow:hidden;background:linear-gradient(135deg,hsl(var(--h) 70% 45%),hsl(calc(var(--h) + 60) 70% 35%))}
+.edu-img::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 20%,rgba(255,255,255,.3),transparent 50%),repeating-linear-gradient(45deg,rgba(255,255,255,.05) 0 10px,transparent 10px 20px)}
+.edu-img .big{font-size:3.4rem;position:relative;transition:transform .5s}
+.edu:hover .big{transform:scale(1.2) rotate(-6deg)}
+.play{position:absolute;width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.9);display:grid;place-items:center}
+.play::after{content:"";border-left:16px solid #0c1a3a;border-block:10px solid transparent;margin-left:4px}
+.edu-body{padding:20px 22px 22px}
+.edu-body .kind{font-size:.7rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}
+.edu-body h4{font-family:var(--serif);font-size:1.15rem;margin:6px 0 8px;line-height:1.25}
+.edu-body p{color:var(--muted);font-size:.88rem}
+.edu-body .foot{display:flex;justify-content:space-between;margin-top:14px;font-size:.78rem;color:var(--muted)}
+
+/* Dental */
+.dental{grid-template-columns:.9fr 1.1fr;row-gap:20px}
+.tooth-stage{position:relative;display:grid;place-items:center;min-height:440px}
+.tooth{width:min(340px,80%);animation:bob 7s ease-in-out infinite;overflow:visible}
+.tooth-body{transition:.4s}
+.ping{fill:rgba(45,212,191,.25);stroke:var(--teal);stroke-width:2;animation:pingA 1.8s infinite;transform-origin:center;transform-box:fill-box}
+@keyframes pingA{to{transform:scale(1.8);opacity:0}}
+#pulse{transition:transform .8s cubic-bezier(.6,0,.2,1)}
+#implant,#brace,#shield{transition:opacity .5s}
+.spark{position:absolute;width:10px;height:10px;background:var(--teal);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:tw 2.4s infinite}
+.s1{top:18%;left:14%}.s2{top:30%;right:12%;animation-delay:-.8s;background:#fff}.s3{bottom:18%;left:24%;animation-delay:-1.6s;background:var(--violet)}
+@keyframes tw{50%{transform:scale(2) rotate(90deg);opacity:.2}}
+.dtopics{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.dtopics button{padding:9px 16px;border-radius:99px;border:1px solid var(--card-b);background:var(--card);font-weight:700;font-size:.85rem;transition:.25s}
+.dtopics button:hover{border-color:var(--teal)}
+.dtopics button.active{background:var(--grad);color:#fff;border-color:transparent;transform:scale(1.05)}
+.dinfo{padding:28px;border-radius:var(--r);background:var(--card);border:1px solid var(--card-b);margin-bottom:22px;min-height:230px;animation:pop .5s}
+.dinfo h3{font-size:1.7rem;margin-bottom:10px}
+.dinfo p{color:var(--muted);margin-bottom:14px}
+.dinfo ul{list-style:none;display:grid;gap:8px}
+.dinfo li{padding-left:26px;position:relative;font-size:.94rem}
+.dinfo li::before{content:"●";position:absolute;left:4px;color:var(--teal);font-size:.7rem;top:4px}
+
+/* FAQ */
+.faq{display:grid;gap:12px}
+details{border-radius:18px;border:1px solid var(--card-b);background:var(--card);padding:0 22px;transition:.3s}
+details[open]{border-color:var(--teal)}
+summary{list-style:none;padding:20px 0;font-weight:700;cursor:pointer;display:flex;justify-content:space-between;gap:20px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.5rem;color:var(--teal);transition:.3s;line-height:1}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding-bottom:20px;color:var(--muted)}
+
+/* CTA band */
+.cta-band{margin:40px 6vw 100px;max-width:1240px;margin-inline:auto;width:calc(100% - 12vw);padding:80px 30px;text-align:center;border-radius:36px;background:linear-gradient(120deg,#0ea5a4,#2563eb 55%,#7c3aed);color:#fff;position:relative;overflow:hidden;background-size:200% 200%;animation:gshift 10s ease infinite}
+.cta-band::before,.cta-band::after{content:"";position:absolute;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,.12);animation:float 12s infinite}
+.cta-band::before{top:-120px;left:-60px}.cta-band::after{bottom:-140px;right:-40px;animation-delay:-5s}
+.cta-band h2{font-size:clamp(2rem,5vw,3.6rem);position:relative}
+.cta-band p{margin:14px 0 30px;opacity:.9;position:relative}.cta-band .btn{position:relative}
+
+/* Footer */
+.footer{padding:60px 6vw 30px;border-top:1px solid var(--card-b);background:var(--card)}
+.f-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px;max-width:1240px;margin:auto}
+.f-grid p{color:var(--muted);margin-top:14px;font-size:.92rem}
+.f-grid h5{margin-bottom:14px}.f-grid a:not(.brand){display:block;color:var(--muted);padding:4px 0;transition:.2s}.f-grid a:not(.brand):hover{color:var(--teal);transform:translateX(4px)}
+.disclaimer,.copy{max-width:1240px;margin:30px auto 0;font-size:.8rem;color:var(--muted);text-align:center}
+
+/* Modal */
+.modal{position:fixed;inset:0;background:rgba(3,8,20,.7);backdrop-filter:blur(8px);z-index:300;display:grid;place-items:center;padding:16px;opacity:0;visibility:hidden;transition:.3s}
+.modal.open{opacity:1;visibility:visible}
+.modal-box{width:min(620px,100%);max-height:92vh;overflow:auto;background:var(--bg2);border:1px solid var(--card-b);border-radius:28px;padding:30px;position:relative;transform:translateY(30px) scale(.96);transition:.4s cubic-bezier(.2,.8,.2,1);box-shadow:var(--shadow)}
+.modal.open .modal-box{transform:none}
+.close{position:absolute;top:16px;right:18px;width:36px;height:36px;border-radius:50%;background:var(--card-b);font-size:1.4rem;line-height:1;z-index:2}
+.close:hover{background:var(--rose);color:#fff}
+.m-steps{display:flex;gap:6px;margin-bottom:22px;padding-right:44px}
+.m-steps i{flex:1;height:5px;border-radius:9px;background:var(--card-b);transition:.4s}
+.m-steps i.on{background:var(--grad)}
+.m-title{font-family:var(--serif);font-size:1.7rem;margin-bottom:6px}
+.m-sub{color:var(--muted);font-size:.92rem;margin-bottom:20px}
+.opt-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:20px}
+.opt{padding:14px;border-radius:16px;border:1.5px solid var(--card-b);text-align:left;transition:.25s;background:var(--card)}
+.opt b{display:block;font-size:.92rem}.opt small{color:var(--muted);font-size:.76rem}
+.opt:hover{border-color:var(--teal);transform:translateY(-2px)}
+.opt.on{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 14%,transparent)}
+.field{display:grid;gap:6px;margin-bottom:14px}
+.field label{font-size:.8rem;font-weight:700;color:var(--muted)}
+.field input,.field select{padding:13px 16px;border-radius:14px;border:1.5px solid var(--card-b);background:var(--card);outline:0;transition:.2s;width:100%}
+.field input:focus{border-color:var(--teal)}
+.field select option{background:var(--bg2)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.m-nav{display:flex;gap:10px;justify-content:space-between;margin-top:8px}
+.summary{display:grid;gap:10px;padding:18px;border-radius:18px;background:var(--card);border:1px dashed var(--card-b);margin-bottom:18px}
+.summary div{display:flex;justify-content:space-between;font-size:.92rem}.summary span{color:var(--muted)}
+.success{text-align:center;padding:10px 0}
+.check{width:96px;height:96px;margin:0 auto 18px}
+.check circle{fill:none;stroke:var(--teal);stroke-width:5;stroke-dasharray:290;stroke-dashoffset:290;animation:draw2 .8s forwards}
+.check path{fill:none;stroke:var(--teal);stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:70;stroke-dashoffset:70;animation:draw2 .5s .7s forwards}
+@keyframes draw2{to{stroke-dashoffset:0}}
+.confetti{position:fixed;top:-10px;width:9px;height:14px;z-index:400;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+
+/* Drawer */
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(420px,100%);background:var(--bg2);border-left:1px solid var(--card-b);z-index:310;padding:26px;transform:translateX(105%);transition:.45s cubic-bezier(.2,.8,.2,1);overflow:auto}
+.drawer.open{transform:none}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.drawer .close{position:static}
+.appt{padding:18px;border-radius:18px;background:var(--card);border:1px solid var(--card-b);margin-bottom:12px;display:grid;gap:6px}
+.appt .top{display:flex;justify-content:space-between;align-items:center}
+.appt small{color:var(--muted)}
+.appt .actions{display:flex;gap:8px;margin-top:8px}
+.appt .actions button{font-size:.78rem;font-weight:700;padding:7px 14px;border-radius:99px;border:1px solid var(--card-b)}
+.appt .actions button:hover{border-color:var(--teal);color:var(--teal)}
+
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,120px);background:var(--text);color:var(--bg);padding:13px 22px;border-radius:99px;font-weight:700;font-size:.9rem;z-index:500;transition:.4s;box-shadow:var(--shadow)}
+.toast.show{transform:translate(-50%,0)}
+
+/* Responsive */
+
+/* ===== Upgrade layer ===== */
+@property --ang{syntax:'<angle>';initial-value:0deg;inherits:false}
+@keyframes ang{to{--ang:360deg}}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.07;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+[data-theme=light] body::after{opacity:.035}
+.card::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--ang),transparent 0 55%,var(--teal),var(--blue),var(--violet),transparent);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .4s;pointer-events:none;animation:ang 4s linear infinite}
+.card:hover::after{opacity:1}
+.btn-primary::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-20deg);animation:shine 3.6s infinite;pointer-events:none}
+@keyframes shine{0%,60%{left:-60%}100%{left:130%}}
+.dna{position:absolute;left:50%;top:50%;width:92%;height:112%;transform:translate(-50%,-50%) translateY(calc(var(--sy,0)*-.05px));opacity:.6;pointer-events:none;z-index:0}
+.glow-blob{position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(45,212,191,.45),rgba(59,130,246,.25) 45%,transparent 70%);filter:blur(30px);animation:bob 8s ease-in-out infinite;transform:translate(calc(var(--px,0)*-60px),calc(var(--py,0)*-60px))}
+.phone{z-index:1}
+.float-card{z-index:2;transition:transform .25s ease-out}
+.fc1{transform:translate(calc(var(--px,0)*-40px),calc(var(--py,0)*-30px))}
+.fc2{transform:translate(calc(var(--px,0)*55px),calc(var(--py,0)*35px))}
+.fc3{transform:translate(calc(var(--px,0)*-30px),calc(var(--py,0)*45px))}
+.hero-text{transform:translateY(calc(var(--sy,0)*-.07px))}
+.hero-ecg{position:absolute;left:0;right:0;bottom:46px;width:100%;height:90px;pointer-events:none;z-index:-1}
+.hero-ecg path{fill:none;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.hero-ecg .base{stroke:var(--teal);stroke-width:1.5;opacity:.18}
+.hero-ecg .run{stroke:var(--teal);stroke-width:3;stroke-dasharray:90 910;animation:run 5s linear infinite;filter:drop-shadow(0 0 8px var(--teal))}
+@keyframes run{from{stroke-dashoffset:90}to{stroke-dashoffset:-910}}
+h1{text-shadow:0 0 60px rgba(59,130,246,.25)}
+.why{padding-top:90px;padding-bottom:0}
+.why .mini{text-align:center}.why .s-icon{margin:0 auto 14px}
+.section>.head h2,.hero h1{background:none}
+
+@media (max-width:1000px){
+  .hero,.split,.dental{grid-template-columns:1fr}
+  .hero{padding-top:120px;text-align:left}
+  .grid3{grid-template-columns:1fr}.grid4{grid-template-columns:1fr 1fr}
+  .hero-visual{min-height:600px}.o2{display:none}
+  .f-grid{grid-template-columns:1fr 1fr}
+  .links{position:fixed;top:78px;left:14px;right:14px;flex-direction:column;padding:14px;border-radius:24px;background:var(--bg2);border:1px solid var(--card-b);opacity:0;visibility:hidden;transform:translateY(-10px);transition:.3s}
+  .links.open{opacity:1;visibility:visible;transform:none}
+  .burger{display:flex}.nav-actions .btn{display:none}
+}
+@media (max-width:600px){
+  .section{padding:80px 5vw}.trust{gap:22px}.grid4{grid-template-columns:1fr}
+  .float-card.fc1{left:-4px}.fc2{right:-4px}.hero-visual{min-height:560px}.o1{width:380px;height:380px}
+  .opt-grid,.row2{grid-template-columns:1fr}.brand-text{font-size:1rem}
+}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}.reveal{opacity:1;transform:none}}
+
+</style>
+</head>
+<body>
+
+<!-- Preloader -->
+<div id="preloader">
+  <svg viewBox="0 0 200 60" class="pre-ecg"><path d="M0 30 H55 L65 8 L80 52 L92 30 H200" /></svg>
+  <div class="pre-logo">Global India <b>Care</b></div>
+  <div class="pre-bar"><span></span></div>
+</div>
+
+<div class="scroll-progress" id="progress"></div>
+<canvas id="bg"></canvas>
+<div class="aurora"><i></i><i></i><i></i></div>
+
+<!-- NAV -->
+<header class="nav" id="nav">
+  <a href="#home" class="brand">
+    <span class="brand-mark">
+      <svg viewBox="0 0 40 40"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2dd4bf"/><stop offset="1" stop-color="#3b82f6"/></linearGradient></defs><rect width="40" height="40" rx="12" fill="url(#lg)"/><path d="M17 9h6v8h8v6h-8v8h-6v-8H9v-6h8z" fill="#fff"/></svg>
+    </span>
+    <span class="brand-text">Global India <b>Care</b></span>
+  </a>
+  <nav class="links" id="links">
+    <a href="#services" data-en="Services" data-hi="सेवाएँ">Services</a>
+    <a href="#opd" data-en="Online OPD" data-hi="ऑनलाइन OPD">Online OPD</a>
+    <a href="#doctors" data-en="Specialists" data-hi="विशेषज्ञ">Specialists</a>
+    <a href="#education" data-en="Education" data-hi="शिक्षा">Education</a>
+    <a href="#dental" data-en="Dental" data-hi="दंत">Dental</a>
+    <a href="#pricing" data-en="Pricing" data-hi="शुल्क">Pricing</a>
+  </nav>
+  <div class="nav-actions">
+    <button class="icon-btn" id="langBtn" title="Language">हि</button>
+    <button class="icon-btn" id="themeBtn" title="Theme" aria-label="Toggle theme">
+      <svg viewBox="0 0 24 24" class="i-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg viewBox="0 0 24 24" class="i-moon"><path d="M21 13A9 9 0 1111 3a7 7 0 0010 10z"/></svg>
+    </button>
+    <button class="btn btn-sm btn-primary" data-book data-en="Book Appointment" data-hi="अपॉइंटमेंट बुक करें">Book Appointment</button>
+    <button class="burger" id="burger" aria-label="Menu"><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-text">
+    <div class="pill reveal"><span class="dot"></span> <span data-en="Doctors online · Dentists online · Learn anytime" data-hi="डॉक्टर ऑनलाइन · डेंटिस्ट ऑनलाइन · कभी भी सीखें">Doctors online · Dentists online · Learn anytime</span></div>
+    <h1 class="reveal" style="--d:.1s">
+      <span data-en="Healthcare," data-hi="स्वास्थ्य सेवा,">Healthcare,</span><br>
+      <em class="grad" data-en="Made Accessible." data-hi="सबके लिए सुलभ।">Made Accessible.</em>
+    </h1>
+    <p class="lead reveal" style="--d:.2s" data-en="Global India Care brings registered doctors and dentists to your phone through secure video and audio consultations — alongside trusted medical and dental education for everyone." data-hi="ग्लोबल इंडिया केयर पंजीकृत डॉक्टरों और डेंटिस्ट्स को सुरक्षित वीडियो और ऑडियो परामर्श के ज़रिए आपके फ़ोन तक लाता है — साथ में सभी के लिए भरोसेमंद मेडिकल और डेंटल शिक्षा।">Global India Care brings registered doctors and dentists to your phone through secure video and audio consultations — alongside trusted medical and dental education for everyone.</p>
+    <div class="typed reveal" style="--d:.25s"><span class="typed-label">We provide</span> <b id="typed"></b><span class="caret"></span></div>
+    <div class="cta reveal" style="--d:.3s">
+      <button class="btn btn-primary btn-lg magnetic" data-book><span data-en="Start Consultation" data-hi="परामर्श शुरू करें">Start Consultation</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <a href="#doctors" class="btn btn-ghost btn-lg magnetic" data-en="Meet Specialists" data-hi="विशेषज्ञों से मिलें">Meet Specialists</a>
+    </div>
+    <div class="trust reveal" style="--d:.4s">
+      <div><b data-count="500" data-suffix="+">0</b><span>Registered doctors*</span></div>
+      <div><b data-count="120" data-suffix="+">0</b><span>Health topics</span></div>
+      <div><b data-count="24" data-suffix="/7">0</b><span>Booking access</span></div>
+    </div>
+  </div>
+
+  <div class="hero-visual reveal" style="--d:.2s">
+    <canvas class="dna" id="dna"></canvas>
+    <div class="glow-blob"></div>
+    <div class="orbit o1"></div><div class="orbit o2"></div>
+    <div class="phone tilt" data-tilt-max="8">
+      <div class="phone-notch"></div>
+      <div class="call">
+        <div class="call-doc">
+          <svg viewBox="0 0 200 220" class="doc-svg">
+            <defs><linearGradient id="coat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#dbeafe"/></linearGradient></defs>
+            <circle cx="100" cy="86" r="34" fill="#f3c9a5"/>
+            <path d="M66 80c0-26 16-40 36-40s34 12 32 38c-8-14-20-20-34-20s-26 6-34 22z" fill="#2b2f3a"/>
+            <path d="M30 220c0-48 28-82 70-82s70 34 70 82z" fill="url(#coat)"/>
+            <path d="M82 142l18 38 18-38" fill="#2dd4bf"/>
+            <path d="M70 150c-6 24 0 40 14 44M130 150c6 24 0 40-14 44" stroke="#334155" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <circle cx="84" cy="196" r="6" fill="#334155"/>
+            <circle cx="88" cy="84" r="3" fill="#1e293b"/><circle cx="112" cy="84" r="3" fill="#1e293b"/>
+            <path d="M90 102q10 8 20 0" stroke="#9a5b3a" stroke-width="3" fill="none" stroke-linecap="round"/>
+          </svg>
+          <div class="call-badge"><i></i> Dr. Sample · General Physician</div>
+          <div class="call-time" id="callTime">00:00</div>
+        </div>
+        <div class="call-self"><svg viewBox="0 0 60 60"><circle cx="30" cy="24" r="11" fill="#f3c9a5"/><path d="M8 60c0-18 10-26 22-26s22 8 22 26z" fill="#3b82f6"/></svg></div>
+        <div class="call-ctrl"><span><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="3"/><path d="M16 10l5-3v10l-5-3z"/></svg></span><span class="end"><svg viewBox="0 0 24 24"><path d="M4 15c5-5 11-5 16 0l-2 3-3-1.5V14c-2-.7-4-.7-6 0v2.5L6 18z"/></svg></span><span><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></span></div>
+      </div>
+    </div>
+
+    <div class="float-card fc1"><span class="fi ok"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><div><b>License verified</b><small>Registered practitioner</small></div></div>
+    <div class="float-card fc2"><svg viewBox="0 0 120 40" class="mini-ecg"><path d="M0 20H30L36 6 46 34 54 20H120"/></svg><div><b>72 bpm</b><small>Live vitals demo</small></div></div>
+    <div class="float-card fc3"><span class="fi"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></span><div><b>Next slot · 2:30 PM</b><small>Today</small></div></div>
+  </div>
+  <svg class="hero-ecg" viewBox="0 0 1200 90" preserveAspectRatio="none"><path class="base" d="M0 45 H140 l14 0 l14 -34 l22 68 l14 -34 H440 l14 0 l14 -34 l22 68 l14 -34 H740 l14 0 l14 -34 l22 68 l14 -34 H1040 l14 0 l14 -34 l22 68 l14 -34 H1200"/><path class="run" pathLength="1000" d="M0 45 H140 l14 0 l14 -34 l22 68 l14 -34 H440 l14 0 l14 -34 l22 68 l14 -34 H740 l14 0 l14 -34 l22 68 l14 -34 H1040 l14 0 l14 -34 l22 68 l14 -34 H1200"/></svg>
+  <a href="#services" class="scroll-hint"><span></span></a>
+</section>
+
+<div class="marquee"><div class="track" id="marquee"></div></div>
+
+<section class="section why" id="why">
+  <div class="grid4">
+    <div class="card mini reveal"><div class="s-icon sm"><svg viewBox="0 0 48 48"><path d="M24 6l16 6v12c0 10-7 16-16 20C15 40 8 34 8 24V12z"/><path d="M17 24l5 5 9-10"/></svg></div><h4>Certified Doctors</h4><p>Registered doctors and dentists, license-verified.</p></div>
+    <div class="card mini reveal" style="--d:.1s"><div class="s-icon sm g2"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="16"/><path d="M24 14v10l7 4"/></svg></div><h4>24/7 Booking</h4><p>Book appointments any time, from anywhere.</p></div>
+    <div class="card mini reveal" style="--d:.2s"><div class="s-icon sm g3"><svg viewBox="0 0 48 48"><rect x="10" y="22" width="28" height="18" rx="4"/><path d="M16 22v-6a8 8 0 0116 0v6"/></svg></div><h4>Secure &amp; Private</h4><p>Your health data is protected end to end.</p></div>
+    <div class="card mini reveal" style="--d:.3s"><div class="s-icon sm"><svg viewBox="0 0 48 48"><path d="M26 6L12 26h10l-2 16 16-22H26z"/></svg></div><h4>Quick Consultations</h4><p>Get medical help without the long waits.</p></div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section" id="services">
+  <div class="head reveal">
+    <span class="eyebrow">What are we providing?</span>
+    <h2>Three pillars of <em class="grad">accessible care</em></h2>
+    <p>From a quick consult to long-term learning — everything in one trusted place.</p>
+  </div>
+  <div class="grid3">
+    <article class="card service tilt reveal" style="--d:.05s">
+      <div class="glow"></div>
+      <div class="s-icon"><svg viewBox="0 0 48 48"><rect x="6" y="10" width="26" height="22" rx="5"/><path d="M32 18l10-6v22l-10-6"/><path d="M14 20h10M19 15v10"/></svg></div>
+      <h3>Online OPD</h3>
+      <p>Book appointments with registered doctors and dentists through video or audio consultations, where legally permitted.</p>
+      <ul><li>Video &amp; audio visits</li><li>Specialist directory</li><li>Follow-up services</li></ul>
+      <a href="#opd" class="link-arrow">Explore OPD →</a>
+    </article>
+    <article class="card service tilt reveal" style="--d:.15s">
+      <div class="glow"></div>
+      <div class="s-icon g2"><svg viewBox="0 0 48 48"><path d="M6 16l18-8 18 8-18 8z"/><path d="M14 21v11c0 3 5 6 10 6s10-3 10-6V21"/><path d="M42 16v14"/></svg></div>
+      <h3>Medical Education</h3>
+      <p>Articles, videos and scientific papers about diseases, symptoms, prevention, medications and treatment options.</p>
+      <ul><li>Disease &amp; symptom guides</li><li>Medication information</li><li>Research paper summaries</li></ul>
+      <a href="#education" class="link-arrow">Start learning →</a>
+    </article>
+    <article class="card service tilt reveal" style="--d:.25s">
+      <div class="glow"></div>
+      <div class="s-icon g3"><svg viewBox="0 0 48 48"><path d="M24 12c-4-5-14-4-14 6 0 8 4 10 5 20 .5 4 4 4 5-1l2-8c.4-2 1.6-2 2 0l2 8c1 5 4.500 5 5 1 1-10 5-12 5-20 0-10-10-11-14-6z"/></svg></div>
+      <h3>Dental Education</h3>
+      <p>Dental awareness from RCT and implants to braces, gum disease, oral cancer awareness and children's dental health.</p>
+      <ul><li>RCT &amp; implants</li><li>Braces &amp; orthodontics</li><li>Preventive dentistry</li></ul>
+      <a href="#dental" class="link-arrow">Explore dental →</a>
+    </article>
+  </div>
+</section>
+
+<!-- OPD -->
+<section class="section split" id="opd">
+  <div class="opd-visual reveal">
+    <div class="glass-panel">
+      <div class="gp-head"><div class="avatar" style="--h:200">AS</div><div><b>Dr. Ananya S.</b><small>General Physician · Hindi, English</small></div><span class="verified">✔ Verified</span></div>
+      <div class="gp-label">Select a slot</div>
+      <div class="days" id="miniDays"></div>
+      <div class="slots" id="miniSlots"></div>
+      <div class="gp-total"><span>Consultation</span><b id="miniFee">₹700 – ₹1,000</b></div>
+      <button class="btn btn-primary w100" data-book>Continue to book →</button>
+    </div>
+    <div class="deco-ring"></div>
+  </div>
+  <div class="opd-text">
+    <div class="head left reveal">
+      <span class="eyebrow">Online OPD</span>
+      <h2>See a doctor <em class="grad">without the waiting room</em></h2>
+    </div>
+    <ol class="steps">
+      <li class="reveal"><span>1</span><div><b>Choose a specialty or doctor</b><p>Browse by specialty, qualifications, language and availability.</p></div></li>
+      <li class="reveal" style="--d:.1s"><span>2</span><div><b>Pick a video or audio slot</b><p>Select the consultation mode and time that works for you.</p></div></li>
+      <li class="reveal" style="--d:.2s"><span>3</span><div><b>Consult securely</b><p>Talk to a registered doctor or dentist, where legally permitted.</p></div></li>
+      <li class="reveal" style="--d:.3s"><span>4</span><div><b>Follow up with ease</b><p>Secure access to consultation summaries, prescriptions where appropriate, and follow-up appointments.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- DOCTORS -->
+<section class="section" id="doctors">
+  <div class="head reveal">
+    <span class="eyebrow">Specialist Directory</span>
+    <h2>Find the right doctor <em class="grad">with confidence</em></h2>
+    <p>Explore doctors by specialty, qualifications, language and consultation availability.</p>
+  </div>
+  <div class="filters reveal">
+    <div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="fSearch" placeholder="Search by name, qualification…"></div>
+    <select id="fSpec"></select>
+    <select id="fLang"><option value="">All languages</option></select>
+    <label class="switch"><input type="checkbox" id="fToday"><span></span> Available today</label>
+  </div>
+  <div class="doc-grid" id="docGrid"></div>
+  <p class="note">* Doctor profiles shown are sample placeholders for the demo. Replace with verified, registered practitioners before launch.</p>
+</section>
+
+<!-- PRICING -->
+<section class="section" id="pricing">
+  <div class="head reveal">
+    <span class="eyebrow">OPD Consultation Pricing</span>
+    <h2>Transparent fees, <em class="grad">no surprises</em></h2>
+  </div>
+  <div class="price-grid" id="priceGrid"></div>
+</section>
+
+<!-- EDUCATION -->
+<section class="section" id="education">
+  <div class="head reveal">
+    <span class="eyebrow">Patient Education</span>
+    <h2>Knowledge is <em class="grad">the best medicine</em></h2>
+    <p>Educational articles and videos about diseases, symptoms, prevention, oral hygiene, medications and treatment options — plus summaries of scientific papers.</p>
+  </div>
+  <div class="tabs reveal" id="eduTabs">
+    <button class="active" data-type="all">All</button>
+    <button data-type="article">Articles</button>
+    <button data-type="video">Videos</button>
+    <button data-type="paper">Scientific Papers</button>
+  </div>
+  <div class="chips reveal" id="eduChips"></div>
+  <div class="edu-grid" id="eduGrid"></div>
+  <p class="note">Educational content is for general awareness and is not a substitute for professional medical advice.</p>
+</section>
+
+<!-- DENTAL -->
+<section class="section split dental" id="dental">
+  <div class="head left reveal" style="grid-column:1/-1">
+    <span class="eyebrow">Dental Awareness</span>
+    <h2>A healthier smile, <em class="grad">explained simply</em></h2>
+  </div>
+  <div class="tooth-stage reveal">
+    <svg viewBox="0 0 300 380" class="tooth" id="tooth">
+      <defs>
+        <linearGradient id="tg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#cfe3ff"/></linearGradient>
+        <radialGradient id="gum" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#fb7185"/><stop offset="1" stop-color="#e11d48"/></radialGradient>
+        <filter id="sh"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#2dd4bf" flood-opacity=".35"/></filter>
+      </defs>
+      <path d="M20 190c0-40 30-60 60-60h140c30 0 60 20 60 60 0 30-20 40-100 40S20 220 20 190z" fill="url(#gum)" opacity=".9"/>
+      <path class="tooth-body" filter="url(#sh)" fill="url(#tg)" stroke="#9cc3ff" stroke-width="2" d="M150 40c-30-26-90-22-92 36-2 40 14 60 22 100 6 30 8 90 28 94 18 2 16-52 42-52s24 54 42 52c20-4 22-64 28-94 8-40 24-60 22-100-2-58-62-62-92-36z"/>
+      <path d="M96 70c10-14 30-16 40-8" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" opacity=".9"/>
+      <g id="implant" opacity="0"><rect x="136" y="210" width="28" height="90" rx="8" fill="#94a3b8"/><path d="M136 226h28M136 240h28M136 254h28M136 268h28M136 282h28" stroke="#475569" stroke-width="3"/></g>
+      <g id="brace" opacity="0"><path d="M64 78h172" stroke="#64748b" stroke-width="4"/><rect x="90" y="66" width="22" height="22" rx="4" fill="#3b82f6"/><rect x="140" y="66" width="22" height="22" rx="4" fill="#3b82f6"/><rect x="190" y="66" width="22" height="22" rx="4" fill="#3b82f6"/></g>
+      <g id="shield" opacity="0"><path d="M150 40l60 22v44c0 30-30 50-60 62-30-12-60-32-60-62V62z" fill="none" stroke="#2dd4bf" stroke-width="5" stroke-dasharray="8 8"/></g>
+      <g id="pulse"><circle r="26" class="ping"/><circle r="9" fill="#2dd4bf"/></g>
+    </svg>
+    <div class="spark s1"></div><div class="spark s2"></div><div class="spark s3"></div>
+  </div>
+  <div class="dental-panel reveal">
+    <div class="dtopics" id="dTopics"></div>
+    <div class="dinfo" id="dInfo"></div>
+    <button class="btn btn-primary" data-book data-spec="Dentist">Book a Dentist →</button>
+  </div>
+</section>
+
+<!-- FOLLOW UP -->
+<section class="section" id="followup">
+  <div class="head reveal">
+    <span class="eyebrow">Follow-up Services</span>
+    <h2>Care that <em class="grad">continues after the call</em></h2>
+  </div>
+  <div class="grid4">
+    <div class="card mini reveal"><div class="s-icon sm"><svg viewBox="0 0 48 48"><path d="M10 8h22l8 8v24H10z"/><path d="M32 8v8h8M16 24h16M16 31h16"/></svg></div><h4>Consultation summaries</h4><p>Securely access notes from every visit.</p></div>
+    <div class="card mini reveal" style="--d:.1s"><div class="s-icon sm g2"><svg viewBox="0 0 48 48"><rect x="8" y="18" width="32" height="14" rx="7" transform="rotate(-35 24 24)"/><path d="M20 30l8-12"/></svg></div><h4>Prescriptions</h4><p>Provided where appropriate by your doctor.</p></div>
+    <div class="card mini reveal" style="--d:.2s"><div class="s-icon sm g3"><svg viewBox="0 0 48 48"><rect x="8" y="10" width="32" height="30" rx="6"/><path d="M16 6v8M32 6v8M8 20h32M18 29l4 4 8-9"/></svg></div><h4>Follow-up appointments</h4><p>Rebook with the same doctor in a tap.</p></div>
+    <div class="card mini reveal" style="--d:.3s"><div class="s-icon sm"><svg viewBox="0 0 48 48"><path d="M24 6l16 6v12c0 10-7 16-16 20C15 40 8 34 8 24V12z"/><path d="M17 24l5 5 9-10"/></svg></div><h4>Private &amp; secure</h4><p>Your health data stays protected.</p></div>
+  </div>
+  <div class="center"><button class="btn btn-ghost" id="myAppts">View my appointments</button></div>
+</section>
+
+<!-- FAQ -->
+<section class="section narrow" id="faq">
+  <div class="head reveal"><span class="eyebrow">FAQ</span><h2>Questions, <em class="grad">answered</em></h2></div>
+  <div class="faq">
+    <details class="reveal"><summary>Are the consultations legally permitted?</summary><p>Online consultations are offered with registered doctors and dentists where legally permitted. Rules vary by specialty and situation, and your doctor will tell you if an in-person visit is needed.</p></details>
+    <details class="reveal"><summary>Can I choose between video and audio?</summary><p>Yes. When booking, pick the consultation mode that suits you and your connection.</p></details>
+    <details class="reveal"><summary>Will I get a prescription?</summary><p>Prescriptions are shared where appropriate, at the doctor's discretion, and are available in your follow-up area.</p></details>
+    <details class="reveal"><summary>Is the educational content medical advice?</summary><p>No. Articles, videos and paper summaries are for awareness. Always consult a qualified doctor for your specific condition.</p></details>
+    <details class="reveal"><summary>What if it's an emergency?</summary><p>Online OPD is not for emergencies. Please call your local emergency number (112 in India) or visit the nearest hospital.</p></details>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-band reveal">
+  <h2>Healthcare, made accessible.</h2>
+  <p>Book your first online consultation in under two minutes.</p>
+  <button class="btn btn-light btn-lg magnetic" data-book>Book Appointment</button>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="f-grid">
+    <div><a href="#home" class="brand"><span class="brand-mark"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="url(#lg)"/><path d="M17 9h6v8h8v6h-8v8h-6v-8H9v-6h8z" fill="#fff"/></svg></span><span class="brand-text">Global India <b>Care</b></span></a><p>Healthcare Made Accessible.<br>Online OPD · Medical Education · Dental Education</p></div>
+    <div><h5>Explore</h5><a href="#opd">Online OPD</a><a href="#doctors">Specialists</a><a href="#education">Medical Education</a><a href="#dental">Dental Education</a></div>
+    <div><h5>Care</h5><a href="#pricing">Pricing</a><a href="#followup">Follow-up</a><a href="#faq">FAQ</a></div>
+  </div>
+  <p class="disclaimer">Global India Care provides general health information and online consultations with registered practitioners where legally permitted. It is not for emergencies. Call 112 in an emergency.</p>
+  <p class="copy">© <span id="yr"></span> Global India Care. All rights reserved.</p>
+</footer>
+
+<!-- BOOKING MODAL -->
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="modal-box">
+    <button class="close" id="mClose" aria-label="Close">×</button>
+    <div class="m-steps" id="mSteps"><i class="on"></i><i></i><i></i><i></i></div>
+    <div id="mBody"></div>
+  </div>
+</div>
+
+<!-- APPOINTMENTS DRAWER -->
+<aside class="drawer" id="drawer">
+  <div class="drawer-head"><h3>My appointments</h3><button class="close" id="dClose">×</button></div>
+  <div id="dList"></div>
+</aside>
+
+<div class="toast" id="toast"></div>
+<script>
+/* Global India Care — interactive layer */
+(() => {
+'use strict';
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const fmt = n => '₹' + n.toLocaleString('en-IN');
+const safe = (fn, d) => { try { return fn(); } catch { return d; } };
+
+/* ---------- DATA (from the project notes) ---------- */
+const SPECIALTIES = [
+  { name: 'General Physician',     icon: '🩺', min: 700,  max: 1000 },
+  { name: 'Dentist',               icon: '🦷', min: 500,  max: 800  },
+  { name: 'Dermatologist',         icon: '🧴', min: 1000, max: 1200 },
+  { name: 'Gynaecologist',         icon: '🌸', min: 1200, max: 1500 },
+  { name: 'Cardiologist',          icon: '🫀', min: 1300, max: 1500 },
+  // Note: price for Orthopaedic was not legible in the notes — placeholder, please confirm.
+  { name: 'Orthopaedic Specialist',icon: '🦴', min: 1300, max: 1500 },
+];
+const specOf = n => SPECIALTIES.find(s => s.name === n) || SPECIALTIES[0];
+
+const DOCTORS = [
+  { n:'Dr. Ananya Sharma', s:'General Physician', q:'MBBS, MD (Medicine)', l:['Hindi','English'], e:12, r:4.9, rv:320 },
+  { n:'Dr. Rohit Verma',   s:'General Physician', q:'MBBS, DNB (Family Medicine)', l:['Hindi','English','Punjabi'], e:9, r:4.8, rv:210 },
+  { n:'Dr. Meera Reddy',   s:'Orthopaedic Specialist', q:'MBBS, MS (Orthopaedics)', l:['Telugu','English','Hindi'], e:15, r:4.8, rv:276 },
+  { n:'Dr. Vikram Singh',  s:'Dermatologist', q:'MBBS, MD (Dermatology)', l:['Hindi','English'], e:10, r:4.9, rv:185 },
+  { n:'Dr. Priya Nair',    s:'Dentist', q:'BDS, MDS (Endodontics)', l:['Malayalam','English','Hindi'], e:8, r:4.9, rv:402 },
+  { n:'Dr. Arjun Mehta',   s:'Dentist', q:'BDS, MDS (Orthodontics)', l:['Gujarati','Hindi','English'], e:11, r:4.8, rv:358 },
+  { n:'Dr. Kavita Joshi',  s:'Gynaecologist', q:'MBBS, MS (Obs & Gynae)', l:['Marathi','Hindi','English'], e:14, r:4.9, rv:290 },
+  { n:'Dr. Sanjay Iyer',   s:'Cardiologist', q:'MBBS, MD, DM (Cardiology)', l:['Tamil','English'], e:18, r:4.9, rv:244 },
+  { n:'Dr. Farhan Ali',    s:'Cardiologist', q:'MBBS, MD (Medicine), DM', l:['Urdu','Hindi','English'], e:13, r:4.7, rv:162 },
+  { n:'Dr. Sneha Banerjee',s:'Dermatologist', q:'MBBS, DDVL', l:['Bengali','English','Hindi'], e:7, r:4.8, rv:140 },
+  { n:'Dr. Rahul Kapoor',  s:'Dentist', q:'BDS, MDS (Periodontics)', l:['Hindi','English'], e:9, r:4.7, rv:219 },
+  { n:'Dr. Lakshmi Rao',   s:'Gynaecologist', q:'MBBS, DGO, DNB', l:['Kannada','Telugu','English'], e:16, r:4.9, rv:311 },
+].map((d, i) => ({ ...d, id: i, hue: (i * 47 + 170) % 360, today: i % 3 !== 2, next: ['Today, 2:30 PM','Today, 4:00 PM','Tomorrow, 9:00 AM'][i % 3] }));
+
+const EDU = [
+  { t:'article', c:'Diseases',   i:'🫀', h:350, title:'Understanding high blood pressure', d:'What it is, why it matters and how lifestyle changes can help.', m:'6 min read' },
+  { t:'article', c:'Symptoms',   i:'🌡️', h:20,  title:'Fever: when to rest and when to call a doctor', d:'Common causes, home care and warning signs.', m:'5 min read' },
+  { t:'article', c:'Prevention', i:'🛡️', h:160, title:'Preventive health check-ups by age', d:'Which screenings are commonly recommended and when.', m:'7 min read' },
+  { t:'article', c:'Medications',i:'💊', h:260, title:'Using medicines safely at home', d:'Dosage basics, storage, interactions and common mistakes.', m:'6 min read' },
+  { t:'video',   c:'Oral hygiene',i:'🪥', h:190, title:'Brushing & flossing the right way', d:'A short guided demo of effective daily oral care.', m:'4:30' },
+  { t:'video',   c:'Diseases',   i:'🍬', h:300, title:'Diabetes explained simply', d:'Types, symptoms and day-to-day management.', m:'8:10' },
+  { t:'video',   c:'Prevention', i:'🏃', h:140, title:'Daily habits that protect your heart', d:'Movement, nutrition and sleep in plain language.', m:'6:45' },
+  { t:'video',   c:'Treatment',  i:'🏥', h:220, title:'What to expect in an online consultation', d:'How to prepare, what to share and what happens next.', m:'3:20' },
+  { t:'paper',   c:'Diseases',   i:'🔬', h:240, title:'Research summary: lifestyle and type 2 diabetes', d:'Plain-language digest of recent scientific findings.', m:'Paper summary' },
+  { t:'paper',   c:'Treatment',  i:'📑', h:30,  title:'Research summary: modern root canal techniques', d:'What studies say about outcomes and recovery.', m:'Paper summary' },
+  { t:'paper',   c:'Prevention', i:'🧬', h:90,  title:'Research summary: screening and early detection', d:'Why early detection improves outcomes.', m:'Paper summary' },
+  { t:'article', c:'Oral hygiene',i:'😁', h:170, title:'Oral hygiene habits for every age', d:'Brushing, flossing, mouthwash and diet.', m:'5 min read' },
+];
+const EDU_CATS = ['All topics','Diseases','Symptoms','Prevention','Oral hygiene','Medications','Treatment'];
+
+const DENTAL = [
+  { k:'Root Canal (RCT)', x:150, y:230, show:null, d:'A root canal treatment removes infected pulp from inside the tooth, cleans the canals and seals them to save the natural tooth.', pts:['Often needed for deep decay or a cracked tooth','Modern RCT is usually done under local anaesthesia','A crown is commonly placed afterwards for protection'] },
+  { k:'Dental Implants', x:150, y:260, show:'implant', d:'An implant is a titanium post placed in the jawbone to replace a missing tooth root, topped with a crown.', pts:['Looks, feels and functions like a natural tooth','Needs healthy gums and enough jawbone','Needs careful long-term cleaning'] },
+  { k:'Gum Diseases', x:70, y:180, show:null, d:'Bleeding, swollen or receding gums can signal gingivitis or periodontitis — usually preventable and treatable when caught early.', pts:['Bleeding while brushing is not “normal”','Plaque and tartar are the main cause','Professional cleaning plus good home care helps'] },
+  { k:'Oral Cancer Awareness', x:235, y:150, show:null, d:'Mouth ulcers that do not heal, white or red patches or lumps should be examined promptly. Early detection saves lives.', pts:['See a dentist for any ulcer lasting over 2 weeks','Tobacco and betel quid are major risk factors','Regular self-checks and screening matter'] },
+  { k:'Braces & Orthodontics', x:150, y:78, show:'brace', d:'Braces and aligners gradually move teeth to correct crowding, gaps and bite problems for both function and appearance.', pts:['Suitable for teens and adults','Treatment commonly takes 12–24 months','Retainers help keep results stable'] },
+  { k:'Preventive Dentistry', x:150, y:100, show:'shield', d:'Regular check-ups, cleaning, fluoride, sealants and a balanced diet prevent most dental problems before they begin.', pts:['Check-up and cleaning twice a year is common advice','Limit sugary snacks and drinks','Brush twice daily and floss once'] },
+  { k:"Children's Dental Health", x:95, y:90, show:null, d:'Healthy milk teeth guide permanent teeth. Early habits and early dental visits make a lifelong difference.', pts:['Start cleaning gums before the first tooth appears','Avoid bottle-feeding with sugary drinks at night','First dental visit around the first birthday'] },
+];
+
+/* ---------- Preloader / theme / lang ---------- */
+window.addEventListener('load', () => setTimeout(() => $('#preloader').classList.add('done'), 1500));
+$('#yr').textContent = new Date().getFullYear();
+const root = document.documentElement;
+root.dataset.theme = safe(() => localStorage.getItem('gic_theme'), null) || 'dark';
+$('#themeBtn').onclick = () => {
+  root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  safe(() => localStorage.setItem('gic_theme', root.dataset.theme));
+};
+let hindi = false;
+$$('[data-hi]').forEach(el => el.dataset.en = el.dataset.en || el.textContent);
+$('#langBtn').onclick = e => {
+  hindi = !hindi;
+  e.currentTarget.textContent = hindi ? 'EN' : 'हि';
+  root.lang = hindi ? 'hi' : 'en';
+  $$('[data-hi]').forEach(el => el.textContent = hindi ? el.dataset.hi : el.dataset.en);
+};
+$('#burger').onclick = () => $('#links').classList.toggle('open');
+$$('#links a').forEach(a => a.onclick = () => $('#links').classList.remove('open'));
+
+/* ---------- Scroll effects ---------- */
+const nav = $('#nav'), prog = $('#progress');
+addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', scrollY > 30);
+  const h = document.documentElement.scrollHeight - innerHeight;
+  prog.style.width = (scrollY / h * 100) + '%';
+}, { passive: true });
+
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+}), { threshold: .12 });
+const observeReveal = () => $$('.reveal:not(.in)').forEach(el => io.observe(el));
+observeReveal();
+
+const cio = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  const el = e.target, end = +el.dataset.count, suf = el.dataset.suffix || '';
+  const t0 = performance.now();
+  const tick = t => { const p = Math.min((t - t0) / 1600, 1); el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))) + suf; if (p < 1) requestAnimationFrame(tick); };
+  requestAnimationFrame(tick); cio.unobserve(el);
+}), { threshold: .6 });
+$$('[data-count]').forEach(el => cio.observe(el));
+
+const sections = $$('main section[id]');
+const nio = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) $$('#links a').forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+}), { rootMargin: '-45% 0px -50% 0px' });
+sections.forEach(s => nio.observe(s));
+
+/* ---------- Typed text ---------- */
+const words = ['Online OPD', 'Medical Education', 'Dental Education', 'Specialist Directory', 'Follow-up Services'];
+let wi = 0, ci = 0, del = false;
+(function type() {
+  const w = words[wi], el = $('#typed');
+  el.textContent = w.slice(0, ci);
+  if (!del && ci === w.length) { del = true; return setTimeout(type, 1500); }
+  if (del && ci === 0) { del = false; wi = (wi + 1) % words.length; }
+  ci += del ? -1 : 1;
+  setTimeout(type, del ? 35 : 80);
+})();
+
+/* Call timer */
+let sec = 0;
+setInterval(() => { sec++; $('#callTime').textContent = String(Math.floor(sec / 60)).padStart(2, '0') + ':' + String(sec % 60).padStart(2, '0'); }, 1000);
+
+/* ---------- Cursor, tilt, magnetic, ripple ---------- */
+
+function bindTilt(el) {
+  const max = +(el.dataset.tiltMax || 10);
+  el.addEventListener('mousemove', e => {
+    const r = el.getBoundingClientRect(), px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+    el.style.transform = `perspective(900px) rotateY(${(px - .5) * max * 2}deg) rotateX(${(.5 - py) * max * 2}deg)`;
+    el.style.setProperty('--mx', px * 100 + '%'); el.style.setProperty('--my', py * 100 + '%');
+  });
+  el.addEventListener('mouseleave', () => el.style.transform = '');
+}
+const bindTilts = () => $$('.tilt:not([data-bound])').forEach(el => { el.dataset.bound = 1; bindTilt(el); });
+bindTilts();
+$$('.magnetic').forEach(b => {
+  b.addEventListener('mousemove', e => { const r = b.getBoundingClientRect(); b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .25}px,${(e.clientY - r.top - r.height / 2) * .35}px)`; });
+  b.addEventListener('mouseleave', () => b.style.transform = '');
+});
+document.addEventListener('click', e => {
+  const b = e.target.closest('.btn'); if (!b) return;
+  const r = b.getBoundingClientRect(), s = Math.max(r.width, r.height), sp = document.createElement('span');
+  sp.className = 'ripple'; sp.style.cssText = `width:${s}px;height:${s}px;left:${e.clientX - r.left - s / 2}px;top:${e.clientY - r.top - s / 2}px`;
+  b.appendChild(sp); setTimeout(() => sp.remove(), 600);
+});
+
+/* ---------- Background canvas ---------- */
+(() => {
+  const cv = $('#bg'), ctx = cv.getContext('2d'); let W, H, pts = [];
+  const mouse = { x: -999, y: -999 };
+  addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+  const resize = () => {
+    W = cv.width = innerWidth; H = cv.height = innerHeight;
+    pts = Array.from({ length: Math.min(90, Math.floor(W * H / 16000)) }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .4, vy: (Math.random() - .5) * .4, r: Math.random() * 2 + 1, plus: Math.random() < .18 }));
+  };
+  resize(); addEventListener('resize', resize);
+  const light = () => root.dataset.theme === 'light';
+  (function draw() {
+    ctx.clearRect(0, 0, W, H);
+    const col = light() ? '20,60,140' : '120,220,255';
+    for (const p of pts) {
+      p.x += p.vx; p.y += p.vy;
+      if (p.x < 0 || p.x > W) p.vx *= -1; if (p.y < 0 || p.y > H) p.vy *= -1;
+      const dx = p.x - mouse.x, dy = p.y - mouse.y, d = Math.hypot(dx, dy);
+      if (d < 120) { p.x += dx / d * 1.5; p.y += dy / d * 1.5; }
+      ctx.fillStyle = `rgba(${col},.55)`;
+      if (p.plus) { ctx.fillRect(p.x - 5, p.y - 1.2, 10, 2.4); ctx.fillRect(p.x - 1.2, p.y - 5, 2.4, 10); }
+      else { ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7); ctx.fill(); }
+    }
+    for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) {
+      const d = Math.hypot(pts[i].x - pts[j].x, pts[i].y - pts[j].y);
+      if (d < 130) { ctx.strokeStyle = `rgba(${col},${(1 - d / 130) * .22})`; ctx.beginPath(); ctx.moveTo(pts[i].x, pts[i].y); ctx.lineTo(pts[j].x, pts[j].y); ctx.stroke(); }
+    }
+    requestAnimationFrame(draw);
+  })();
+})();
+
+/* ---------- Parallax ---------- */
+const hv = $('.hero-visual');
+addEventListener('mousemove', e => { hv.style.setProperty('--px', (e.clientX / innerWidth - .5).toFixed(3)); hv.style.setProperty('--py', (e.clientY / innerHeight - .5).toFixed(3)); });
+addEventListener('scroll', () => root.style.setProperty('--sy', Math.min(scrollY, 900)), { passive: true });
+
+/* ---------- 3D DNA helix ---------- */
+(() => {
+  const cv = $('#dna'), ctx = cv.getContext('2d'); let W, H, t = 0;
+  const rs = () => { const r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2); W = cv.width = r.width * d; H = cv.height = r.height * d; };
+  rs(); addEventListener('resize', rs);
+  (function draw() {
+    ctx.clearRect(0, 0, W, H); t += .014;
+    const n = 36, amp = W * .3, cx = W / 2, u = W / 500;
+    const A = [], Bp = [];
+    for (let i = 0; i < n; i++) {
+      const y = H * (i + .5) / n, a = t + i * .38, s = Math.sin(a), z = Math.cos(a);
+      A.push({ x: cx + s * amp, y, z }); Bp.push({ x: cx - s * amp, y, z: -z });
+    }
+    for (let i = 0; i < n; i += 1) {
+      const a = A[i], b = Bp[i], al = .12 + .18 * Math.abs(a.z);
+      const g = ctx.createLinearGradient(a.x, 0, b.x, 0); g.addColorStop(0, `rgba(45,212,191,${al})`); g.addColorStop(1, `rgba(139,92,246,${al})`);
+      ctx.strokeStyle = g; ctx.lineWidth = 2 * u; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+    }
+    [[A, '45,212,191'], [Bp, '139,92,246']].forEach(([S, col]) => {
+      ctx.strokeStyle = `rgba(${col},.35)`; ctx.lineWidth = 3 * u; ctx.beginPath();
+      S.forEach((p, i) => i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)); ctx.stroke();
+    });
+    const dots = [...A.map(p => ({ ...p, c: '45,212,191' })), ...Bp.map(p => ({ ...p, c: '139,92,246' }))].sort((p, q) => p.z - q.z);
+    dots.forEach(p => {
+      const r = (5 + p.z * 3) * u, al = .45 + .5 * ((p.z + 1) / 2);
+      ctx.fillStyle = `rgba(${p.c},${al})`; ctx.shadowColor = `rgba(${p.c},.9)`; ctx.shadowBlur = 14 * u * (p.z > 0 ? 1 : .3);
+      ctx.beginPath(); ctx.arc(p.x, p.y, Math.max(r, 1), 0, 7); ctx.fill();
+    });
+    ctx.shadowBlur = 0;
+    requestAnimationFrame(draw);
+  })();
+})();
+
+/* ---------- Marquee ---------- */
+const mq = [...SPECIALTIES.map(s => s.name), 'Online OPD', 'Medical Education', 'Dental Education', 'Video Consultation', 'Audio Consultation', 'Root Canal Awareness', 'Preventive Dentistry'];
+$('#marquee').innerHTML = [...mq, ...mq].map(t => `<span>${t}</span>`).join('');
+
+/* ---------- Date/slot helpers ---------- */
+const DAYS = Array.from({ length: 7 }, (_, i) => { const d = new Date(); d.setDate(d.getDate() + i); return d; });
+const dayName = d => d.toLocaleDateString('en-IN', { weekday: 'short' });
+const dayLong = d => d.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' });
+const SLOT_TIMES = ['09:00 AM','09:30 AM','10:30 AM','11:00 AM','12:00 PM','02:30 PM','03:00 PM','04:00 PM','05:30 PM'];
+const taken = (seed, di, si) => ((seed * 7 + di * 5 + si * 3) % 5 === 0);
+/* ---- Backend connection ---- */
+const API = '/api'; let API_OK = false; const BOOKED = {};
+const iso = d => { const z = n => String(n).padStart(2, '0'); return `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}`; };
+const dkey = (id, di) => id + '|' + iso(DAYS[di]);
+const isTaken = (id, di, t, si) => BOOKED[dkey(id, di)] ? BOOKED[dkey(id, di)].includes(t) : (API_OK ? false : taken(id, di, si));
+function loadSlots(id, di, cb) {
+  if (!API_OK || BOOKED[dkey(id, di)]) return;
+  const k = dkey(id, di);
+  fetch(`${API}/slots?doctor_id=${id}&date=${iso(DAYS[di])}`).then(r => r.ok ? r.json() : Promise.reject())
+    .then(j => { BOOKED[k] = j.booked; }).catch(() => { BOOKED[k] = []; }).finally(() => cb && cb());
+}
+const isPast = (di, t) => {
+  if (di !== 0) return false;
+  const [hm, ap] = t.split(' '); let [h, m] = hm.split(':').map(Number);
+  if (ap === 'PM' && h !== 12) h += 12; if (ap === 'AM' && h === 12) h = 0;
+  const n = new Date(); return h * 60 + m <= n.getHours() * 60 + n.getMinutes();
+};
+
+/* Mini slot widget in OPD section */
+let miniDay = 0, miniSlot = null;
+function renderMini() {
+  $('#miniDays').innerHTML = DAYS.map((d, i) => `<button class="day ${i === miniDay ? 'on' : ''}" data-i="${i}">${dayName(d)}<b>${d.getDate()}</b></button>`).join('');
+  $('#miniSlots').innerHTML = SLOT_TIMES.slice(0, 6).map((t, si) => `<button class="slot ${isTaken(0, miniDay, t, si) || isPast(miniDay, t) ? 'off' : ''} ${miniSlot === t ? 'on' : ''}" data-t="${t}">${t}</button>`).join('');
+  const s = SPECIALTIES[0]; $('#miniFee').textContent = `${fmt(s.min)} – ${fmt(s.max)}`;
+}
+$('#miniDays').onclick = e => { const b = e.target.closest('.day'); if (b) { miniDay = +b.dataset.i; miniSlot = null; renderMini(); loadSlots(0, miniDay, renderMini); } };
+$('#miniSlots').onclick = e => { const b = e.target.closest('.slot'); if (b) { miniSlot = b.dataset.t; renderMini(); } };
+renderMini();
+
+/* ---------- Directory ---------- */
+const fSpec = $('#fSpec'), fLang = $('#fLang');
+fSpec.innerHTML = '<option value="">All specialties</option>' + SPECIALTIES.map(s => `<option>${s.name}</option>`).join('');
+[...new Set(DOCTORS.flatMap(d => d.l))].sort().forEach(l => fLang.insertAdjacentHTML('beforeend', `<option>${l}</option>`));
+const initials = n => n.replace('Dr. ', '').split(' ').map(x => x[0]).join('').slice(0, 2);
+
+function renderDocs() {
+  const q = $('#fSearch').value.toLowerCase().trim(), sp = fSpec.value, lg = fLang.value, td = $('#fToday').checked;
+  const list = DOCTORS.filter(d => (!sp || d.s === sp) && (!lg || d.l.includes(lg)) && (!td || d.today) && (!q || (d.n + d.q + d.s).toLowerCase().includes(q)));
+  $('#docGrid').innerHTML = list.length ? list.map((d, i) => {
+    const sc = specOf(d.s);
+    return `<article class="card doc tilt" style="animation-delay:${i * .05}s">
+      <div class="doc-top"><div class="avatar" style="--h:${d.hue}">${initials(d.n)}</div><div><h4>${d.n}</h4><div class="spec">${d.s}</div></div></div>
+      <div class="meta">${d.l.map(l => `<span class="tag">${l}</span>`).join('')}</div>
+      <div class="row"><span>${d.q}</span></div>
+      <div class="row"><span>${d.e}+ yrs experience</span><span class="stars">★ ${d.r} <small style="color:var(--muted)">(${d.rv})</small></span></div>
+      <div class="avail ${d.today ? '' : 'later'}"><i></i>Next: ${d.next}</div>
+      <div class="row"><b style="color:var(--text)">${fmt(sc.min)} – ${fmt(sc.max)}</b><span>Video / Audio</span></div>
+      <button class="btn btn-primary btn-sm" data-book data-doc="${d.id}">Book consultation</button>
+    </article>`;
+  }).join('') : '<div class="empty">No doctors match these filters. Try clearing one.</div>';
+  bindTilts();
+}
+['input', 'change'].forEach(ev => ['#fSearch', '#fSpec', '#fLang', '#fToday'].forEach(s => $(s).addEventListener(ev, renderDocs)));
+renderDocs();
+
+/* ---------- Pricing ---------- */
+$('#priceGrid').innerHTML = SPECIALTIES.map((s, i) => `
+  <div class="card price tilt reveal ${i === 0 ? 'pop' : ''}" style="--d:${i * .07}s">
+    <div class="p-ic">${s.icon}</div><h4>${s.name}</h4>
+    <div class="amt">${fmt(s.min)} – ${fmt(s.max)}</div><small>per consultation</small>
+    <button class="btn btn-ghost btn-sm" data-book data-spec="${s.name}">Book now</button>
+  </div>`).join('');
+observeReveal(); bindTilts();
+
+/* ---------- Education ---------- */
+let eType = 'all', eCat = 'All topics';
+$('#eduChips').innerHTML = EDU_CATS.map((c, i) => `<button class="${i === 0 ? 'active' : ''}">${c}</button>`).join('');
+const kind = { article: 'Article', video: 'Video', paper: 'Scientific paper' };
+function renderEdu() {
+  const list = EDU.filter(e => (eType === 'all' || e.t === eType) && (eCat === 'All topics' || e.c === eCat));
+  $('#eduGrid').innerHTML = list.length ? list.map((e, i) => `
+    <article class="card edu tilt" style="animation-delay:${i * .05}s" data-title="${e.title}">
+      <div class="edu-img" style="--h:${e.h}"><span class="big">${e.i}</span>${e.t === 'video' ? '<span class="play"></span>' : ''}</div>
+      <div class="edu-body"><div class="kind">${kind[e.t]} · ${e.c}</div><h4>${e.title}</h4><p>${e.d}</p><div class="foot"><span>${e.m}</span><span>Read more →</span></div></div>
+    </article>`).join('') : '<div class="empty">Content for this combination is coming soon.</div>';
+  bindTilts();
+}
+$('#eduTabs').onclick = e => { const b = e.target.closest('button'); if (!b) return; $$('#eduTabs button').forEach(x => x.classList.toggle('active', x === b)); eType = b.dataset.type; renderEdu(); };
+$('#eduChips').onclick = e => { const b = e.target.closest('button'); if (!b) return; $$('#eduChips button').forEach(x => x.classList.toggle('active', x === b)); eCat = b.textContent; renderEdu(); };
+$('#eduGrid').onclick = e => { if (e.target.closest('.edu')) toast('Full content library launches soon — this is a sample card'); };
+renderEdu();
+
+/* ---------- Dental ---------- */
+$('#dTopics').innerHTML = DENTAL.map((d, i) => `<button class="${i === 0 ? 'active' : ''}" data-i="${i}">${d.k}</button>`).join('');
+function showDental(i) {
+  const d = DENTAL[i];
+  $$('#dTopics button').forEach((b, j) => b.classList.toggle('active', i === j));
+  $('#dInfo').innerHTML = `<h3>${d.k}</h3><p>${d.d}</p><ul>${d.pts.map(p => `<li>${p}</li>`).join('')}</ul>`;
+  $('#pulse').style.transform = `translate(${d.x}px,${d.y}px)`;
+  ['implant', 'brace', 'shield'].forEach(id => $('#' + id).setAttribute('opacity', d.show === id ? 1 : 0));
+  $('#implant').style.opacity = d.show === 'implant' ? 1 : 0; $('#brace').style.opacity = d.show === 'brace' ? 1 : 0; $('#shield').style.opacity = d.show === 'shield' ? 1 : 0;
+}
+$('#dTopics').onclick = e => { const b = e.target.closest('button'); if (b) showDental(+b.dataset.i); };
+showDental(0);
+
+/* ---------- Toast ---------- */
+let tt; function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('show'), 2800); }
+
+/* ---------- Appointments store ---------- */
+const getAppts = () => safe(() => JSON.parse(localStorage.getItem('gic_appts') || '[]'), []);
+const setAppts = a => safe(() => localStorage.setItem('gic_appts', JSON.stringify(a)));
+
+/* ---------- Booking modal ---------- */
+const modal = $('#modal'), mBody = $('#mBody');
+let B = {}, step = 1;
+function openBooking(pre = {}) {
+  B = { spec: pre.spec || '', mode: 'Video', doc: pre.doc ?? null, day: 0, slot: null, name: '', phone: '', note: '' };
+  if (B.doc !== null && DOCTORS[B.doc]) B.spec = DOCTORS[B.doc].s;
+  step = B.doc !== null ? 3 : (B.spec ? 2 : 1);
+  modal.classList.add('open'); modal.setAttribute('aria-hidden', 'false'); document.body.style.overflow = 'hidden';
+  renderStep();
+}
+function closeBooking() { modal.classList.remove('open'); modal.setAttribute('aria-hidden', 'true'); document.body.style.overflow = ''; }
+$('#mClose').onclick = closeBooking;
+modal.addEventListener('click', e => { if (e.target === modal) closeBooking(); });
+addEventListener('keydown', e => { if (e.key === 'Escape') { closeBooking(); $('#drawer').classList.remove('open'); } });
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-book]'); if (!b) return;
+  openBooking({ spec: b.dataset.spec, doc: b.dataset.doc !== undefined ? +b.dataset.doc : undefined });
+});
+
+function renderStep() {
+  $$('#mSteps i').forEach((i, n) => i.classList.toggle('on', n < Math.min(step, 4)));
+  if (step === 1) {
+    mBody.innerHTML = `<h3 class="m-title">Choose a specialty</h3><p class="m-sub">Which doctor would you like to consult?</p>
+      <div class="opt-grid">${SPECIALTIES.map(s => `<button class="opt ${B.spec === s.name ? 'on' : ''}" data-spec="${s.name}"><b>${s.icon} ${s.name}</b><small>${fmt(s.min)} – ${fmt(s.max)}</small></button>`).join('')}</div>
+      <div class="gp-label">Consultation mode</div>
+      <div class="opt-grid">${['Video', 'Audio'].map(m => `<button class="opt ${B.mode === m ? 'on' : ''}" data-mode="${m}"><b>${m === 'Video' ? '📹' : '🎧'} ${m} consultation</b><small>${m === 'Video' ? 'Face-to-face on screen' : 'Voice call only'}</small></button>`).join('')}</div>
+      <div class="m-nav"><span></span><button class="btn btn-primary" data-act="next" ${B.spec ? '' : 'disabled style="opacity:.5"'}>Continue →</button></div>`;
+  } else if (step === 2) {
+    const list = DOCTORS.filter(d => d.s === B.spec);
+    mBody.innerHTML = `<h3 class="m-title">Select a doctor</h3><p class="m-sub">${B.spec} · ${B.mode} consultation</p>
+      <div style="display:grid;gap:10px;margin-bottom:18px">${list.map(d => `<button class="opt ${B.doc === d.id ? 'on' : ''}" data-doc="${d.id}" style="display:flex;gap:12px;align-items:center"><span class="avatar" style="--h:${d.hue}">${initials(d.n)}</span><span><b>${d.n}</b><small>${d.q} · ${d.e}+ yrs · ★ ${d.r}<br>${d.l.join(', ')}</small></span></button>`).join('')}</div>
+      <div class="m-nav"><button class="btn btn-ghost" data-act="back">← Back</button><button class="btn btn-primary" data-act="next" ${B.doc !== null ? '' : 'disabled style="opacity:.5"'}>Continue →</button></div>`;
+  } else if (step === 3) {
+    const d = DOCTORS[B.doc];
+    mBody.innerHTML = `<h3 class="m-title">Pick date &amp; time</h3><p class="m-sub">${d.n} · ${B.mode} consultation</p>
+      <div class="days">${DAYS.map((x, i) => `<button class="day ${i === B.day ? 'on' : ''}" data-day="${i}">${dayName(x)}<b>${x.getDate()}</b></button>`).join('')}</div>
+      <div class="slots">${SLOT_TIMES.map((t, si) => `<button class="slot ${isTaken(d.id, B.day, t, si) || isPast(B.day, t) ? 'off' : ''} ${B.slot === t ? 'on' : ''}" data-slot="${t}">${t}</button>`).join('')}</div>
+      <div class="m-nav"><button class="btn btn-ghost" data-act="back">← Back</button><button class="btn btn-primary" data-act="next" ${B.slot ? '' : 'disabled style="opacity:.5"'}>Continue →</button></div>`;
+    loadSlots(d.id, B.day, () => { if (step === 3 && modal.classList.contains('open')) renderStep(); });
+  } else if (step === 4) {
+    const d = DOCTORS[B.doc], sc = specOf(d.s);
+    mBody.innerHTML = `<h3 class="m-title">Your details</h3><p class="m-sub">We'll use these to confirm your consultation.</p>
+      <div class="row2"><div class="field"><label>Full name</label><input id="pName" value="${B.name}" placeholder="Your name"></div><div class="field"><label>Mobile number</label><input id="pPhone" value="${B.phone}" inputmode="tel" placeholder="10-digit number"></div></div>
+      <div class="field"><label>Reason for consultation (optional)</label><input id="pNote" value="${B.note}" placeholder="e.g. tooth pain, skin rash, follow-up"></div>
+      <div class="summary"><div><span>Doctor</span><b>${d.n}</b></div><div><span>When</span><b>${dayLong(DAYS[B.day])}, ${B.slot}</b></div><div><span>Mode</span><b>${B.mode}</b></div><div><span>Fee range</span><b>${fmt(sc.min)} – ${fmt(sc.max)}</b></div></div>
+      <div class="m-nav"><button class="btn btn-ghost" data-act="back">← Back</button><button class="btn btn-primary" data-act="confirm">Confirm booking ✓</button></div>`;
+  } else {
+    const d = DOCTORS[B.doc];
+    mBody.innerHTML = `<div class="success"><svg class="check" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46"/><path d="M30 52l14 14 27-30"/></svg>
+      <h3 class="m-title">Appointment requested!</h3><p class="m-sub">${d.n} · ${dayLong(DAYS[B.day])}, ${B.slot} · ${B.mode}<br>Booking ID: <b>${B.id}</b></p>
+      <p class="m-sub">${API_OK ? 'Your request has been received and the clinic will confirm it shortly. No payment is taken online.' : 'This is a demo — no payment taken and no real booking made.'}</p>
+      <button class="btn btn-primary" data-act="appts">View my appointments</button></div>`;
+    confetti();
+  }
+}
+mBody.addEventListener('click', e => {
+  const t = e.target.closest('button'); if (!t) return;
+  if (t.dataset.spec) { B.spec = t.dataset.spec; B.doc = null; renderStep(); }
+  else if (t.dataset.mode) { B.mode = t.dataset.mode; renderStep(); }
+  else if (t.dataset.doc !== undefined) { B.doc = +t.dataset.doc; renderStep(); }
+  else if (t.dataset.day !== undefined) { B.day = +t.dataset.day; B.slot = null; renderStep(); }
+  else if (t.dataset.slot) { B.slot = t.dataset.slot; renderStep(); }
+  else if (t.dataset.act === 'next') { step++; renderStep(); }
+  else if (t.dataset.act === 'back') { step = Math.max(1, step - 1); renderStep(); }
+  else if (t.dataset.act === 'appts') { closeBooking(); openDrawer(); }
+  else if (t.dataset.act === 'confirm') {
+    B.name = $('#pName').value.trim(); B.phone = $('#pPhone').value.trim(); B.note = $('#pNote').value.trim();
+    if (B.name.length < 2) return toast('Please enter your name');
+    if (!/^[+\d\s-]{10,14}$/.test(B.phone)) return toast('Please enter a valid mobile number');
+    submitBooking();
+  }
+});
+
+function confetti() {
+  const cols = ['#2dd4bf', '#3b82f6', '#8b5cf6', '#fb7185', '#fbbf24'];
+  for (let i = 0; i < 60; i++) {
+    const c = document.createElement('i'); c.className = 'confetti';
+    c.style.cssText = `left:${Math.random() * 100}vw;background:${cols[i % 5]};animation-duration:${2 + Math.random() * 2}s;animation-delay:${Math.random() * .5}s;border-radius:${Math.random() > .5 ? '50%' : '2px'}`;
+    document.body.appendChild(c); setTimeout(() => c.remove(), 4500);
+  }
+}
+
+/* ---------- Drawer ---------- */
+function openDrawer() {
+  const a = getAppts();
+  $('#dList').innerHTML = a.length ? a.map(x => `<div class="appt"><div class="top"><b>${x.doc}</b><span class="tag">${x.mode}</span></div><small>${x.spec}</small><div>📅 ${x.when}</div>${x.note ? `<small>Reason: ${x.note}</small>` : ''}<small>ID: ${x.id}</small><div class="actions"><button data-cancel="${x.id}">Cancel</button><button data-resched>Reschedule</button></div></div>`).join('')
+    : '<p style="color:var(--muted)">No appointments yet. Book your first online consultation!</p>';
+  $('#drawer').classList.add('open');
+}
+$('#dClose').onclick = () => $('#drawer').classList.remove('open');
+$('#myAppts').onclick = openDrawer;
+$('#dList').onclick = e => {
+  const c = e.target.closest('[data-cancel]');
+  if (c) {
+    const a = getAppts().find(x => x.id === c.dataset.cancel);
+    const done = () => { setAppts(getAppts().filter(x => x.id !== c.dataset.cancel)); openDrawer(); toast('Appointment cancelled'); };
+    if (API_OK && a && a.phone) {
+      fetch(API + '/cancel', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code: a.id, phone: a.phone }) })
+        .then(r => { if (!r.ok && r.status !== 404) throw 0; done(); }).catch(() => toast('Could not cancel right now. Please try again.'));
+    } else done();
+  }
+  if (e.target.closest('[data-resched]')) { $('#drawer').classList.remove('open'); openBooking({}); }
+};
+
+/* ---------- Submit booking to the backend ---------- */
+async function submitBooking() {
+  const d = DOCTORS[B.doc];
+  const btn = mBody.querySelector('[data-act=confirm]'); if (btn) { btn.disabled = true; btn.textContent = 'Booking…'; }
+  let code = 'GIC' + Math.random().toString(36).slice(2, 8).toUpperCase();
+  if (API_OK) {
+    try {
+      const r = await fetch(API + '/appointments', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ doctor_id: d.id, date: iso(DAYS[B.day]), slot: B.slot, mode: B.mode, name: B.name, phone: B.phone, note: B.note }) });
+      const j = await r.json().catch(() => ({}));
+      if (r.status === 409) { delete BOOKED[dkey(d.id, B.day)]; B.slot = null; step = 3; renderStep(); return toast('Sorry, that slot was just taken. Please pick another.'); }
+      if (!r.ok) { renderStep(); return toast(j.error || 'Could not book. Please try again.'); }
+      code = j.code;
+    } catch { renderStep(); return toast('Network error. Please try again.'); }
+  }
+  B.id = code;
+  setAppts([{ id: code, doc: d.n, spec: d.s, when: `${dayLong(DAYS[B.day])}, ${B.slot}`, mode: B.mode, name: B.name, phone: B.phone, note: B.note }, ...getAppts()]);
+  step = 5; renderStep();
+}
+
+/* ---------- Load live doctors from the database (falls back to demo data) ---------- */
+fetch(API + '/doctors').then(r => r.ok ? r.json() : Promise.reject()).then(rows => {
+  if (!Array.isArray(rows) || !rows.length) return;
+  const nexts = ['Today, 2:30 PM', 'Today, 4:00 PM', 'Tomorrow, 9:00 AM'];
+  DOCTORS.splice(0, DOCTORS.length, ...rows.map((r, i) => ({ id: r.id, n: r.name, s: r.specialty, q: r.qualification, l: r.languages, e: r.experience, r: +r.rating, rv: r.reviews, hue: (i * 47 + 170) % 360, today: i % 3 !== 2, next: nexts[i % 3] })));
+  API_OK = true; renderDocs(); loadSlots(0, miniDay, renderMini);
+}).catch(() => {});
+})();
+
+</script>
+</body>
+</html>
